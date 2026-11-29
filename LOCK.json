@@ -1,21 +1,19 @@
 {
- "acquired": "2026-11-29T21:01:40Z",
- "expires": "2026-11-29T22:21:40Z",
- "holder": "sunday",
  "last": {
-  "detail": "SUNDAY: build + test + local publish: weekly2.sh",
-  "finished": "2026-11-29T20:50:01Z",
+  "detail": "SUNDAY: deploy: commit and push the published site",
+  "finished": "2026-11-29T21:12:25Z",
   "holder": "sunday",
-  "result": "failed",
-  "run": "sunday-20261129T203914Z-6274"
+  "result": "ok",
+  "run": "sunday-20261129T210140Z-d868"
  },
- "note": "source fix/week-test-short-slate",
- "run": "sunday-20261129T210140Z-d868",
- "state": "held",
+ "state": "free",
  "sunday": {
-  "result": "running",
+  "detail": "SUNDAY: deploy: commit and push the published site",
+  "finished": "2026-11-29T21:12:25Z",
+  "result": "ok",
   "run": "sunday-20261129T210140Z-d868",
-  "started": "2026-11-29T21:01:40Z"
+  "started": "2026-11-29T21:01:40Z",
+  "week": "Week 13"
  },
  "version": 1
 }
