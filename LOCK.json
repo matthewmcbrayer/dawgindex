@@ -1,21 +1,19 @@
 {
- "acquired": "2026-11-29T20:39:14Z",
- "expires": "2026-11-29T21:59:14Z",
- "holder": "sunday",
  "last": {
   "detail": "SUNDAY: build + test + local publish: weekly2.sh",
-  "finished": "2026-11-29T16:29:13Z",
+  "finished": "2026-11-29T20:50:01Z",
   "holder": "sunday",
   "result": "failed",
-  "run": "sunday-20261129T161840Z-a4e3"
+  "run": "sunday-20261129T203914Z-6274"
  },
- "note": "source main",
- "run": "sunday-20261129T203914Z-6274",
- "state": "held",
+ "state": "free",
  "sunday": {
-  "result": "running",
+  "detail": "SUNDAY: build + test + local publish: weekly2.sh",
+  "finished": "2026-11-29T20:50:01Z",
+  "result": "failed",
   "run": "sunday-20261129T203914Z-6274",
-  "started": "2026-11-29T20:39:14Z"
+  "started": "2026-11-29T20:39:14Z",
+  "week": ""
  },
  "version": 1
 }
