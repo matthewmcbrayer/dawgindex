@@ -1,17 +1,12 @@
 {
- "acquired": "2026-12-02T17:57:29Z",
- "expires": "2026-12-02T18:57:29Z",
- "holder": "site",
  "last": {
-  "detail": "SUNDAY: deploy: commit and push the published site",
-  "finished": "2026-11-29T21:12:25Z",
-  "holder": "sunday",
+  "detail": "poll refresh",
+  "finished": "2026-12-02T17:58:12Z",
+  "holder": "site",
   "result": "ok",
-  "run": "sunday-20261129T210140Z-d868"
+  "run": "site-20261202T175729Z-821a"
  },
- "note": "poll refresh",
- "run": "site-20261202T175729Z-821a",
- "state": "held",
+ "state": "free",
  "sunday": {
   "detail": "SUNDAY: deploy: commit and push the published site",
   "finished": "2026-11-29T21:12:25Z",
