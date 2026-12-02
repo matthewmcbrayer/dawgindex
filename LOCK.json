@@ -1,4 +1,7 @@
 {
+ "acquired": "2026-12-02T18:50:08Z",
+ "expires": "2026-12-02T19:50:08Z",
+ "holder": "site",
  "last": {
   "detail": "poll refresh",
   "finished": "2026-12-02T17:58:12Z",
@@ -6,7 +9,9 @@
   "result": "ok",
   "run": "site-20261202T175729Z-821a"
  },
- "state": "free",
+ "note": "source main",
+ "run": "site-20261202T185007Z-f36c",
+ "state": "held",
  "sunday": {
   "detail": "SUNDAY: deploy: commit and push the published site",
   "finished": "2026-11-29T21:12:25Z",
