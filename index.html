@@ -3509,7 +3509,7 @@ h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,4vw,52px);lin
       <div class="tv-more" id="t-more">
         <h3 class="tv-h3">More stats</h3>
         <div class="tv-acc" id="tv-acc-hab"><button type="button" class="tv-acc-b" aria-expanded="false" aria-controls="tv-b-hab"><span class="t" id="t-hab-k">Team habits</span><span class="c">How it tends to play · this season + last</span><span class="pl" aria-hidden="true"></span></button>
-          <div class="tv-acc-p" id="tv-b-hab"><div><div class="t-habs" id="t-habs"></div><p class="tv-note">Season DAWG barely carries over from one year to the next. These habits carry over more, penalties most of all; “sits on a lead” only weakly. Each one blends this season with last, leaning on last year early in the season.</p></div></div></div>
+          <div class="tv-acc-p" id="tv-b-hab"><div><div class="t-habs" id="t-habs"></div><p class="tv-note">Season DAWG barely carries over from one year to the next. These habits carry over more, penalties most of all; “sits on a lead” only weakly. Each one blends this season with last; this season counts for more as its games come in.</p></div></div></div>
         <div class="tv-acc" id="tv-acc-grd"><button type="button" class="tv-acc-b" aria-expanded="false" aria-controls="tv-b-grd"><span class="t">Behind the grades</span><span class="c">Turnovers · success rate · cash-in · answers</span><span class="pl" aria-hidden="true"></span></button>
           <div class="tv-acc-p" id="tv-b-grd"><div><div class="t-leads" id="t-leads"></div></div></div></div>
         <div class="tv-acc" id="tv-acc-tb"><button type="button" class="tv-acc-b" aria-expanded="false" aria-controls="tv-b-tb"><span class="t">Best and worst since 2019</span><span class="c">Five of each</span><span class="pl" aria-hidden="true"></span></button>
@@ -3658,7 +3658,7 @@ h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,4vw,52px);lin
     <div class="sechead"><div><span class="kicker">Team habits</span><h2 id="m2-hab-h">Which habits stick</h2></div><div class="sechead-note" id="m2-hab-note"></div></div>
     <div class="m2-habdefs">
       <h3>The five habits on every team page</h3>
-      <p class="m2-sub">Each one blends this season with last, leaning on last year early in the season.</p>
+      <p class="m2-sub">Each one blends this season with last; this season counts for more as its games come in.</p>
       <dl class="m2-dl">
         <div><dt>Penalties per game</dt><dd>The stickiest habit we track. Fewer is better.</dd></div>
         <div><dt>Foot on the gas</dt><dd>How well it keeps playing once it’s up 9+ in the second half. Above zero keeps attacking.</dd></div>
@@ -3924,7 +3924,7 @@ h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,4vw,52px);lin
 
   <section class="sec page" data-page="none" id="tend-sec" aria-labelledby="tend-h">
     <div class="sechead"><h2 id="tend-h">Team Tendencies</h2><span class="note">Season projection · through Week 13 · hover a header for its formula · tap to sort</span></div>
-    <p class="note">The game grade tells you how a team played. These are habits that tend to stick from one year to the next, so they say more about how a team will play. Early in the season each number leans on last year (less so with a new coach) and moves as this season's games come in.</p>
+    <p class="note">The game grade tells you how a team played. These are habits that tend to stick from one year to the next, so they say more about how a team will play. Each number blends this season with last (last year counts less with a new coach); this season counts for more as its games come in.</p>
     <div class="modebar" style="justify-content:flex-start"><select id="tendconf" aria-label="Conference"><option value="">All Conferences</option><option>SEC</option><option>Big Ten</option><option>Big 12</option><option>ACC</option><option value="Independent">Notre Dame</option></select></div>
     <div class="tablewrap">
       <table id="tend">
@@ -5051,7 +5051,7 @@ var FACTS = {
     if (T){
       var rp = rk("pen", true), rg = rk("leadEpa", false), r4 = rk("go4", false), rs = rk("leadPassAdj", true), rpp = rk("neuPass", false);
       var tone = function(r){ return r <= n / 3 ? "pos" : r > n * 2 / 3 ? "neg" : ""; };
-      h += '<h3 class="hbh">Habits <span class="dim">' + LATEST + ' season</span></h3><p class="note sm" style="max-width:none">Things a team does that tend to stick from year to year. Early in the season they lean on last year.</p><div class="hbs">' +
+      h += '<h3 class="hbh">Habits <span class="dim">' + LATEST + ' season</span></h3><p class="note sm" style="max-width:none">Things a team does that tend to stick from year to year. Each blends this season with last; this season counts for more as its games come in.</p><div class="hbs">' +
         card("Penalties per game", T.pen.toFixed(1), tone(rp), ordn(rp) + " fewest of " + n + " Power 4 teams", "The stickiest habit we track. Fewer is better.") +
         card("Foot on the gas", signed(T.leadEpa - TAVG.leadEpa, 2), tone(rg), ordn(rg) + " of " + n + " Power 4 teams", "How well it keeps playing once it's up 9+ in the second half. Above zero keeps attacking.") +
         card("Goes for it", Math.round(T.go4 * 100) + "%", "", ordn(r4) + " most aggressive of " + n + " Power 4 teams", "How often it goes for it on 4th and 1–3 between the 30s.") +
@@ -5865,7 +5865,7 @@ var FACTS = {
     play: {name: "PLAY", say: "Expected points added (EPA) on every offensive and defensive snap, vs. what the pregame line implied, in the same points. Special teams aren’t in it.", f: "Offense + defense · pts vs. Vegas"},
     dsg: {name: "DAWG and SOFT games", say: "Each game is graded on its own. +12.3 or better is a DAWG game, +24 a Certified DAWG. −12.3 or worse is SOFT, −24 Certified SOFT. Anything in between is as expected. Labels come from DAWG only.", f: "game DAWG grade vs. ±12.3"},
     blown: {name: "Blown leads", say: "Games this season where the team led by 7 or more at some point and still lost, out of all games where it led by 7 or more. Since 2019, about 1 in 5 of those leads get away.", f: "losses ÷ games with a 7+ lead", fb: 1},
-    pen: {name: "Penalties per game", say: "Accepted penalties per game. The stickiest habit we found: it carries over almost as well as team quality (0.5–0.6). Fewer is better. Blends this season with last, leaning on last year early in the season.", f: "penalties ÷ games", fb: 1},
+    pen: {name: "Penalties per game", say: "Accepted penalties per game. The stickiest habit we found: it carries over almost as well as team quality (0.5–0.6). Fewer is better. Blends this season with last; this season counts for more as its games come in.", f: "penalties ÷ games", fb: 1},
     leadEpa: {name: "Foot on the gas", say: "How well a team plays once it’s up 9+ in the second half, compared with how it plays overall, in expected points per play. Shown against the Power 4 average. Positive means it keeps attacking; negative means it lets teams hang around.", f: "EPA per play when up 9+ in the 2nd half", fb: 1},
     go4: {name: "Goes for it", say: "How often a team goes for it on 4th and 1–3 between the 30s instead of punting or kicking. A coach’s habit: it follows the coach.", f: "go attempts ÷ (go + punt + field goal)", fb: 1},
     leadPassAdj: {name: "Sits on a lead", say: "How much a team’s early-down pass rate drops when it leads by 9–24 in the second half, compared with close games. Bigger drop = runs the clock harder. The weakest-carrying of the habits.", f: "pass rate with a lead vs. in close games", fb: 1},
@@ -7030,9 +7030,9 @@ var FACTS = {
       var up = strong[0].g > 0, list = strong.map(function(x, j){ return sk(x) + num(x, j === 0); });
       return '<p class="mo" data-rule="strong"><b>' + name + '</b> is well ' + (up ? "above" : "below") + ' average at ' + (list.length > 1 ? list.slice(0, -1).join(", ") + " and " + list[list.length - 1] : list[0]) + '.</p>';
     }
-    // 3. too early: every gap is smaller than one standard error (what sample size alone could produce)
+    // 3. nothing stands out: every gap is smaller than one standard error (what sample size alone could produce)
     if (G.every(function(x){ return x.noise; }))
-      return '<p class="mo" data-rule="noise"><b>' + name + ':</b> nothing here stands out yet. Every number is close enough to the Power 4 average that sample size alone could explain the gap.</p>';
+      return '<p class="mo" data-rule="noise"><b>' + name + ':</b> nothing here stands out. Every number is close enough to the Power 4 average that sample size alone could explain the gap.</p>';
     return "";   // 4. anything in between gets no note
   }
   function muPack(m, side, team, view, idp){
@@ -7073,7 +7073,7 @@ var FACTS = {
     var rows = ms.map(function(m){ return muRow(m, off, def, view, dir); }).join("");
     var no = q === "more" ? "" : muObs(ms, off, "o", view), nd = q === "more" ? "" : muObs(ms, def, "d", view), notes = no + nd;
     if (/data-rule="noise"/.test(no) && /data-rule="noise"/.test(nd))   // both units too close to call: one line, not two
-      notes = '<p class="mo" data-rule="noise2"><b>Nothing stands out yet</b> for ' + esc(M[off].name) + '’s offense or ' + esc(M[def].name) + '’s defense. Every number is close enough to average that sample size alone could explain it.</p>';
+      notes = '<p class="mo" data-rule="noise2"><b>Nothing stands out</b> for ' + esc(M[off].name) + '’s offense or ' + esc(M[def].name) + '’s defense. Every number is close enough to average that sample size alone could explain it.</p>';
     return '<div class="ms" data-dir="' + dir + '"><div class="ms-h" style="--tc:' + teamColor(window.HOME, off) + '"><span>When</span> <b>' + esc(M[off].name) + '</b> <span>has the ball</span></div>' +
       '<div class="ms-ax" aria-hidden="true"><span>◀ Worse</span><span>Power 4 average</span><span>Better ▶</span></div>' + rows + (notes ? '<div class="mobs">' + notes + '</div>' : '') + '</div>';
   }
@@ -7246,7 +7246,7 @@ var FACTS = {
       '<li><b>The notes under each question</b> compare each unit with the other 67 on its side, never with this opponent. The gap is the unit’s number minus its side’s Power 4 average. ' +
         '<b>Well above or below average</b> means the gap is at least one typical spread between teams (one standard deviation) and at least twice what sample size alone could produce. ' +
         '<b>A mixed picture</b> means one stat clears that bar while another on the same question leans the other way (at least half a spread, and more than sample size alone could produce). ' +
-        '<b>Nothing stands out yet</b> means every gap on the question is small enough for sample size alone to explain. Anything in between gets no note. These are rules of thumb, not statistical significance tests, and none of it predicts the game.</li>' +
+        '<b>Nothing stands out</b> means every gap on the question is small enough for sample size alone to explain. Anything in between gets no note. These are rules of thumb, not statistical significance tests, and none of it predicts the game.</li>' +
       '<li>All plays count, as in a box score. ' + esc(MU.data.week ? "Stats through " + MU.data.week + " of " + MU.data.season + "." : "") + ' DAWG grades leave garbage time out; these stats don’t.</li></ul></details>';
     $("mu-meet").innerHTML = muMeet();
   }
@@ -7929,10 +7929,10 @@ var FACTS = {
   // how much to trust it: Compare's rule on the gap from the Power 4 average (strong = 1 spread and 2 sampling errors; lean = half and 1)
   function sbTrust(c, t){
     var G = muGaps([c.m], t, c.side, c.view)[0]; if (!G) return null;
-    if (c.m.holds === false && (G.strong || G.lean)) return {c: "lean", t: "Stands out so far, but this stat swings a lot."};   // turnovers, red zone, field position: mostly luck over a season (stat log)
-    if (G.strong) return G.g > 0 ? {c: "real", t: "That’s a real edge so far."} : {c: "real neg", t: "That’s a real weakness so far."};
-    if (G.lean) return {c: "lean", t: "Early, but it’s showing up."};
-    return {c: "early", t: "Too early to mean much."};
+    if (c.m.holds === false && (G.strong || G.lean)) return {c: "lean", t: "Stands out, but this stat swings a lot."};   // turnovers, red zone, field position: mostly luck over a season (stat log)
+    if (G.strong) return G.g > 0 ? {c: "real", t: "That’s a real edge."} : {c: "real neg", t: "That’s a real weakness."};
+    if (G.lean) return G.g > 0 ? {c: "lean", t: "Some edge, not a clear one."} : {c: "lean", t: "Some weakness, not a clear one."};
+    return Math.abs(G.sdu) < MU_RULE.leanSd ? {c: "early", t: "About average."} : {c: "early", t: "Could be noise."};
   }
   function sbAnswer(c, S){
     var D = window.HOME, M = D.meta, m = c.m, fav = SB.fav && S.pts.some(function(p){ return p.t === SB.fav; }) ? SB.fav : null;
