@@ -1,21 +1,19 @@
 {
- "acquired": "2026-12-06T16:18:10Z",
- "expires": "2026-12-06T17:38:10Z",
- "holder": "sunday",
  "last": {
-  "detail": "SITE PUBLISH: deploy: commit and push the site code",
-  "finished": "2026-12-02T19:58:56Z",
-  "holder": "site",
-  "result": "ok",
-  "run": "site-20261202T195201Z-de6d"
+  "detail": "SUNDAY: build + test + local publish: weekly2.sh",
+  "finished": "2026-12-06T16:28:54Z",
+  "holder": "sunday",
+  "result": "failed",
+  "run": "sunday-20261206T161809Z-1917"
  },
- "note": "source main",
- "run": "sunday-20261206T161809Z-1917",
- "state": "held",
+ "state": "free",
  "sunday": {
-  "result": "running",
+  "detail": "SUNDAY: build + test + local publish: weekly2.sh",
+  "finished": "2026-12-06T16:28:54Z",
+  "result": "failed",
   "run": "sunday-20261206T161809Z-1917",
-  "started": "2026-12-06T16:18:10Z"
+  "started": "2026-12-06T16:18:10Z",
+  "week": ""
  },
  "version": 1
 }
