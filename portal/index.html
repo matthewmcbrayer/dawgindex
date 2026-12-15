@@ -298,7 +298,7 @@ const MINTXT={passingAttempts:'pass attempts',rushingAttempts:'carries',receptio
 const st={tab:'QB',level:'all',status:'all',q:'',sort:null,dir:-1,show:60,school:null};
 try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('pos'))st.tab=h.get('pos').toUpperCase();if(h.get('from'))st.level=h.get('from');if(h.get('status'))st.status=h.get('status');}catch(e){}
 try{const h=new URLSearchParams(location.hash.slice(1));if(h.get('school')){st.tab='SCH';st.school=h.get('school')}}catch(e){}
-if(!['QB','RB','WR','TE','SCH','ALL'].includes(st.tab))st.tab='QB';
+if(!['QB','RB','WR','TE','SCH'].includes(st.tab))st.tab='QB';
 if(st.school&&!M.teams[st.school])st.school=null;
 
 const $=s=>document.querySelector(s);
@@ -308,7 +308,7 @@ const wd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',da
 $('#stamp').textContent=`${M.cycle} portal window: ${wd(M.window.opens)} to ${wd(M.window.closes)} · Updated ${M.updated}`;
 $('#howrank').textContent=`Each rank is against every FBS player at that position with at least ${Object.entries(M.minimums).map(([g,m])=>`${m.min} ${MINTXT[m.stat]} (${g})`).join(', ')} this season: ${Object.entries(M.pool).map(([g,n])=>`${n} ${GN[g]}`).join(', ')}. 1st is best. Players under the minimum show their stats without a rank.`;
 
-const TABS=[['QB','QBs'],['RB','RBs'],['WR','WRs'],['TE','TEs'],['SCH','Schools'],['ALL','Everyone']];
+const TABS=[['QB','QBs'],['RB','RBs'],['WR','WRs'],['TE','TEs'],['SCH','Schools']];
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-k="${k}">${l}${k==='SCH'?'':` <span style="opacity:.6">${k==='ALL'?ROWS.length:cnt(r=>r.g===k&&r.s)}</span>`}</button>`).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.tab=b.dataset.k;st.sort=null;st.dir=-1;st.show=60;st.school=null;render()};
 const pills=(el,key,opts)=>{$(el).innerHTML=opts.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.k;st.show=60;render()}};
