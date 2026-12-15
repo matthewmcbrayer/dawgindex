@@ -85,13 +85,16 @@ th small{display:block;font:500 10.5px/1.2 var(--mono);letter-spacing:.02em;text
 td{padding:9px 10px;border-top:1px solid var(--rule);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
 td.l{text-align:left}
 tr:nth-child(even) td{background:rgba(19,18,16,.025)}
-.pl{display:flex;gap:10px;align-items:flex-start;min-width:250px}
-.pl img{width:28px;height:28px;object-fit:contain;flex:0 0 28px;margin-top:2px}
+.pl{display:flex;gap:12px;align-items:center;min-width:300px}
+.mv{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.lg{width:40px;height:40px;border:1.5px solid var(--rule-2);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lg img{width:30px;height:30px;object-fit:contain}
+.lg.txt{font:800 10px/1.05 var(--cond);text-transform:uppercase;text-align:center;padding:2px;color:var(--ink-2)}
+.lg.open{border:1.5px dashed var(--rule-2);background:transparent;font:800 20px/1 var(--display);color:var(--muted)}
+.mv .tri{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:8px solid var(--ink)}
 .pl .nm{font-weight:700;font-size:16.5px;line-height:1.2}
 .pl .sub{font-size:13.5px;color:var(--ink-2);line-height:1.35}
-.pl .arrow{color:var(--muted)}
-.signed{display:inline-block;font:800 11.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;background:var(--green);color:#fff;padding:3px 6px 2px;margin-left:4px;vertical-align:1px}
-.avail{display:inline-block;font:800 11.5px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--ink);padding:2px 5px 1px;margin-left:4px;vertical-align:1px}
+.pl .to{font-weight:600;color:var(--ink)}
 .v{font-family:var(--display);font-weight:800;font-size:21px;line-height:1}
 .r{display:block;font:500 11.5px/1.3 var(--mono);color:var(--muted);margin-top:3px;white-space:nowrap}
 .r.top{color:var(--green);font-weight:600}
@@ -100,6 +103,7 @@ tr:nth-child(even) td{background:rgba(19,18,16,.025)}
 .lvl{font:700 12px/1 var(--mono);letter-spacing:.04em;white-space:nowrap}
 .empty{padding:28px 16px;text-align:center;color:var(--ink-2)}
 .more{display:flex;justify-content:center;padding:14px}
+.more[hidden]{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font:800 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
 .how{margin-top:34px;border-top:2px solid var(--ink);padding-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 34px}
 .how h2{font:900 26px/1 var(--display);text-transform:uppercase;margin:0 0 8px}
@@ -149,6 +153,7 @@ tr:nth-child(even) td{background:rgba(19,18,16,.025)}
   .v{font-size:19px}
   .r{font-size:10.5px}
   .pl{min-width:0}
+  .lg{width:36px;height:36px}.lg img{width:27px;height:27px}
   .sortbar{display:flex}
   .foot-in{grid-template-columns:1fr;gap:22px}
   .foot-nav{justify-content:flex-start}
@@ -264,10 +269,16 @@ function rankCell(r,k,hib){
   const cls=rk<=Math.ceil(pool*.1)?'top':(rk>pool-Math.ceil(pool*.1)?'bot':'');
   return `<span class="r ${cls}">${ord(rk)} of ${pool}</span>`;
 }
+function logoBox(id,name){
+  if(id)return `<span class="lg"><img src="${LOGO(id)}" alt="${esc(name)}" loading="lazy" onerror="this.parentNode.classList.add('txt');this.parentNode.textContent='${esc(name).replace(/'/g,'')}'"></span>`;
+  return `<span class="lg txt">${esc(name)}</span>`;
+}
 function player(r){
-  const to=r.to?`<span class="arrow">→</span> ${esc(r.to)}<span class="signed">Signed</span>`:`<span class="avail">Available</span>`;
   const conf=r.fromConf?` · ${esc(r.fromConf)}`:'';
-  return `<div class="pl"><img src="${LOGO(r.fromId)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><div class="nm">${esc(r.n)}</div><div class="sub">${esc(r.pos)} · ${esc(r.from)}${conf} ${to}</div></div></div>`;
+  const dest=r.to?logoBox(r.toId,r.to):`<span class="lg open">?</span>`;
+  const lab=r.to?`Signed with ${esc(r.to)}`:'Not signed yet';
+  const to=r.to?` · <span class="to">to ${esc(r.to)}</span>`:'';
+  return `<div class="pl"><span class="mv" role="img" aria-label="${esc(r.from)} to ${r.to?esc(r.to):'undecided'}">${logoBox(r.fromId,r.from)}<i class="tri"></i>${dest}</span><div><div class="nm">${esc(r.n)}</div><div class="sub">${esc(r.pos)} · ${esc(r.from)}${conf}${to}</div><span class="sr" style="position:absolute;left:-9999px">${lab}</span></div></div>`;
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function filt(r){
