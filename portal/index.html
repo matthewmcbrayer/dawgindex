@@ -373,7 +373,7 @@ function render(){
       if(a.q!==b.q&&c&&c[4])return a.q?-1:1; // qualified players first on ranked stats
       return (bv-av)*(st.dir<0?1:-1)*(c&&!c[5]?-1:1)});
     const min=M.minimums[st.tab];
-    $('#note').innerHTML=`<span class="label-stat">A football stat, not a DAWG grade</span>${rows.length.toLocaleString('en-US')} ${GN[st.tab]} in the portal with FBS stats this season. Ranks are among all ${M.pool[st.tab]} FBS ${GN[st.tab]} with ${min.min}+ ${MINTXT[min.stat]}.`;
+    $('#note').innerHTML=`${rows.length.toLocaleString('en-US')} ${GN[st.tab]} in the portal with FBS stats this season. Ranks are among all ${M.pool[st.tab]} FBS ${GN[st.tab]} with ${min.min}+ ${MINTXT[min.stat]}.`;
     th.innerHTML='<tr><th class="l" data-k="name">Player</th>'+cols.map(([k,h,sm,,rk])=>`<th data-k="${k}"${k===key?' aria-sort="'+(st.dir<0?'descending':'ascending')+'"':''}>${h}${k===key?' <span class="ar">'+(st.dir<0?'▼':'▲')+'</span>':''}${sm?'<small>'+sm+'</small>':''}</th>`).join('')+'</tr>';
     th.onclick=e=>{const t=e.target.closest('th');if(!t||t.dataset.k==='name')return;const k=t.dataset.k;if(st.sort===k||(!st.sort&&k===cols[1][0]))st.dir*=-1;else{st.sort=k;st.dir=-1}render()};
     $('#sortsel').innerHTML=cols.map(([k,h,,,,hib])=>`<option value="${k}|-1"${k===key?' selected':''}>${h}</option>`).join('');
@@ -424,7 +424,7 @@ function renderSchool(id){
   const prow=(k,l)=>`<div class="prow"><div class="k">${l} <span style="color:var(--muted);font-weight:600">· ${esc(t.n)} had ${f0(T[k])} in 2026</span></div>${pl('out','Leaving',x.po[k],T[k])}${pl('in','Coming in',x.pi[k],T[k])}</div>`;
   const item=r=>`<div class="it">${player(r)}<div class="ks">${keyStat(r)}</div></div>`;
   const byStat=(a,b)=>((b.s&&(b.s.passingYards||0)+(b.s.rushYards||0)+(b.s.recYards||0))||0)-((a.s&&(a.s.passingYards||0)+(a.s.rushYards||0)+(a.s.recYards||0))||0);
-  $('#note').innerHTML=`<span class="label-stat">A football stat, not a DAWG grade</span>Yards are 2026 FBS stats from ESPN, counting QBs, RBs, WRs and TEs.`;
+  $('#note').innerHTML=`Yards are 2026 FBS stats from ESPN, counting QBs, RBs, WRs and TEs.`;
   $('#sdetail').innerHTML=`<button class="sd-crumb" id="sdback">← All schools</button><div class="sd-head"><img src="${LOGO(id)}" alt=""><div><h2>${esc(t.n)}</h2><span class="cf">${esc(t.c)} · ${M.cycle} portal</span></div></div>
   <div class="sd-tally"><div><b>${x.out.length}</b><span>Leaving</span></div><div><b>${x.inn.length}</b><span>Coming in</span></div><div><b class="${n>0?'net-pos':n<0?'net-neg':''}">${n>0?'+':''}${n}</b><span>Net</span></div></div>
   <div class="sd-prod"><h3>Production in and out</h3>${prow('pass','Passing')}${prow('rush','Rushing')}${prow('rec','Receiving')}</div>
