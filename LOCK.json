@@ -1,21 +1,19 @@
 {
- "acquired": "2026-12-15T23:13:12Z",
- "expires": "2026-12-16T00:33:12Z",
- "holder": "sunday",
  "last": {
-  "detail": "portal refresh",
-  "finished": "2026-12-15T22:35:10Z",
-  "holder": "site",
+  "detail": "SUNDAY: deploy: commit and push the published site",
+  "finished": "2026-12-15T23:23:26Z",
+  "holder": "sunday",
   "result": "ok",
-  "run": "site-20261215T223503Z-5aac"
+  "run": "sunday-20261215T231311Z-10a3"
  },
- "note": "source main",
- "run": "sunday-20261215T231311Z-10a3",
- "state": "held",
+ "state": "free",
  "sunday": {
-  "result": "running",
+  "detail": "SUNDAY: deploy: commit and push the published site",
+  "finished": "2026-12-15T23:23:26Z",
+  "result": "ok",
   "run": "sunday-20261215T231311Z-10a3",
-  "started": "2026-12-15T23:13:12Z"
+  "started": "2026-12-15T23:13:12Z",
+  "week": "Week 14"
  },
  "version": 1
 }
