@@ -121,7 +121,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(229,70,58,.07)}
 .sd-head img{width:64px;height:64px;object-fit:contain}
 .sd-head h2{margin:0;font:900 44px/.95 var(--display);text-transform:uppercase}
 .sd-head .cf{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.sd-back{margin-left:auto}
+.sd-crumb{display:inline-block;background:none;border:0;padding:0 0 12px;font:800 15px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);cursor:pointer}
+.sd-crumb:hover{color:var(--red)}
 .sd-tally{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-top:0;background:var(--paper-2)}
 .sd-tally div{padding:12px 18px;border-right:2px solid var(--ink)}.sd-tally div:last-child{border-right:0}
 .sd-tally b{display:block;font:900 42px/1 var(--display)}
@@ -424,7 +425,7 @@ function renderSchool(id){
   const item=r=>`<div class="it">${player(r)}<div class="ks">${keyStat(r)}</div></div>`;
   const byStat=(a,b)=>((b.s&&(b.s.passingYards||0)+(b.s.rushYards||0)+(b.s.recYards||0))||0)-((a.s&&(a.s.passingYards||0)+(a.s.rushYards||0)+(a.s.recYards||0))||0);
   $('#note').innerHTML=`<span class="label-stat">A football stat, not a DAWG grade</span>Yards are 2026 FBS stats from ESPN, counting QBs, RBs, WRs and TEs.`;
-  $('#sdetail').innerHTML=`<div class="sd-head"><img src="${LOGO(id)}" alt=""><div><h2>${esc(t.n)}</h2><span class="cf">${esc(t.c)} · ${M.cycle} portal</span></div><button class="btn sd-back" id="sdback">All schools</button></div>
+  $('#sdetail').innerHTML=`<button class="sd-crumb" id="sdback">← All schools</button><div class="sd-head"><img src="${LOGO(id)}" alt=""><div><h2>${esc(t.n)}</h2><span class="cf">${esc(t.c)} · ${M.cycle} portal</span></div></div>
   <div class="sd-tally"><div><b>${x.out.length}</b><span>Leaving</span></div><div><b>${x.inn.length}</b><span>Coming in</span></div><div><b class="${n>0?'net-pos':n<0?'net-neg':''}">${n>0?'+':''}${n}</b><span>Net</span></div></div>
   <div class="sd-prod"><h3>Production in and out</h3>${prow('pass','Passing')}${prow('rush','Rushing')}${prow('rec','Receiving')}</div>
   <div class="sd-lists"><div class="sd-list"><h3>Leaving (${x.out.length})</h3>${x.out.length?x.out.slice().sort(byStat).map(item).join(''):'<p class="none">Nobody yet.</p>'}</div>
