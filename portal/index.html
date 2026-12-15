@@ -154,7 +154,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:rgba(229,70,58,.07)}
   .pline .bar{grid-column:2}
   .pline .lb{grid-row:1/3;align-self:start;padding-top:4px}
   .sd-lists{grid-template-columns:1fr}
-  tr.sch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  tr.sch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
   tr.sch td.l{grid-column:1/-1}
 }
 
@@ -399,20 +399,23 @@ const keyStat=r=>{if(!r.s)return '';const g=r.g;
 function renderSchools(){
   $('#sortsel').parentElement.style.display=st.school?'none':'';
   if(st.school){renderSchool(st.school);$('#more').hidden=true;return}
-  const SC=[['out','Leaving','in the portal',1],['inn','Coming in','signed so far',1],['net','Net','in minus out',1],['lost','Yards leaving','pass + rush + rec, 2026',1]];
-  const val=(x,k)=>k==='out'?x.out.length:k==='inn'?x.inn.length:k==='net'?x.inn.length-x.out.length:(x.po.pass+x.po.rush+x.po.rec);
+  const SC=[['out','Leaving','in the portal',1],['inn','Coming in','signed so far',1],['net','Net','in minus out',1],['pp','Passing','% of 2026 yds leaving',1],['rp','Rushing','% of 2026 yds leaving',1],['cp','Receiving','% of 2026 yds leaving',1]];
+  const TT=id=>M.totals[id]||{pass:0,rush:0,rec:0};
+  const sh=(x,k)=>{const t=TT(x.id)[k];return t?100*x.po[k]/t:null};
+  const val=(x,k)=>k==='out'?x.out.length:k==='inn'?x.inn.length:k==='net'?x.inn.length-x.out.length:(sh(x,k==='pp'?'pass':k==='rp'?'rush':'rec')??-1);
+  const pc=(x,k)=>{const v=sh(x,k);return v==null?'–':Math.round(v)+'%'};
   let rows=Object.values(SS).filter(x=>{const t=M.teams[x.id];
     if(st.level==='p4'&&!t.p4)return false;if(st.level==='g5'&&t.p4)return false;
     if(st.q&&!t.n.toLowerCase().includes(st.q))return false;return true});
   const key=st.sort&&SC.find(c=>c[0]===st.sort)?st.sort:'out';
   rows.sort((a,b)=>(val(b,key)-val(a,key))*(st.dir<0?1:-1)||M.teams[a.id].n.localeCompare(M.teams[b.id].n));
   $('#sortsel').innerHTML=SC.map(([k,h])=>`<option value="${k}|-1"${k===key?' selected':''}>${h} (most first)</option>`).join('');
-  $('#note').innerHTML=`Every FBS school: players who left for the portal and players who have signed there. Tap a school for its list. <b>Most players sign after the window opens Jan 4</b>, so "coming in" fills in over January.`;
+  $('#note').innerHTML=`Every FBS school: players who left for the portal, players who have signed there, and the share of the school's 2026 passing, rushing and receiving yards that's leaving. Tap a school for its list. <b>Most players sign after the window opens Jan 4</b>, so "coming in" fills in over January.`;
   $('#tbl thead').innerHTML='<tr><th class="l" data-k="name">School</th>'+SC.map(([k,h,sm])=>`<th data-k="${k}"${k===key?' aria-sort="'+(st.dir<0?'descending':'ascending')+'"':''}>${h}${k===key?' <span class="ar">'+(st.dir<0?'▼':'▲')+'</span>':''}<small>${sm}</small></th>`).join('')+'</tr>';
   $('#tbl thead').onclick=e=>{const t=e.target.closest('th');if(!t||t.dataset.k==='name')return;const k=t.dataset.k;if(key===k)st.dir*=-1;else{st.sort=k;st.dir=-1}render()};
   const vis=rows.slice(0,st.show);
   $('#tbl tbody').innerHTML=vis.length?vis.map(x=>{const t=M.teams[x.id],n=x.inn.length-x.out.length;
-    return `<tr class="click sch" data-id="${x.id}"><td class="l"><div class="sch-name"><span class="lg"><img src="${LOGO(x.id)}" alt="" loading="lazy"></span><div><b>${esc(t.n)}</b><small>${esc(t.c)}</small></div></div></td><td data-h="Leaving"><span class="v">${x.out.length}</span></td><td data-h="Coming in"><span class="v">${x.inn.length}</span></td><td data-h="Net"><span class="v ${n>0?'net-pos':n<0?'net-neg':''}">${n>0?'+':''}${n}</span></td><td data-h="Yds leaving"><span class="v">${f0(x.po.pass+x.po.rush+x.po.rec)}</span></td></tr>`}).join(''):`<tr><td class="empty" colspan="5">No schools match.</td></tr>`;
+    return `<tr class="click sch" data-id="${x.id}"><td class="l"><div class="sch-name"><span class="lg"><img src="${LOGO(x.id)}" alt="" loading="lazy"></span><div><b>${esc(t.n)}</b><small>${esc(t.c)}</small></div></div></td><td data-h="Leaving"><span class="v">${x.out.length}</span></td><td data-h="Coming in"><span class="v">${x.inn.length}</span></td><td data-h="Net"><span class="v ${n>0?'net-pos':n<0?'net-neg':''}">${n>0?'+':''}${n}</span></td><td data-h="Pass yds leaving"><span class="v">${pc(x,'pass')}</span></td><td data-h="Rush yds leaving"><span class="v">${pc(x,'rush')}</span></td><td data-h="Rec yds leaving"><span class="v">${pc(x,'rec')}</span></td></tr>`}).join(''):`<tr><td class="empty" colspan="7">No schools match.</td></tr>`;
   $('#tbl tbody').onclick=e=>{const tr=e.target.closest('tr.click');if(!tr)return;st.school=tr.dataset.id;render();window.scrollTo(0,$('#tabs').offsetTop-10)};
   $('#more').hidden=rows.length<=st.show;
 }
