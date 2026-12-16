@@ -1007,6 +1007,11 @@ button{font:inherit;color:inherit}
 .nav{display:flex;justify-content:center;gap:4px}
 .nav a{font-family:var(--body);font-weight:600;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:8px 12px;border-bottom:3px solid transparent}
 .nav a:hover{border-bottom-color:var(--ink)}
+/* menu labels never wrap onto two lines (Dec 16 2026: "This Week" and "How It Works" wrapped once Portal was added and the
+   date line grew to "Through conference title games · Dec 5, 2026"); the date line gives way first on mid-size screens */
+.nav a{white-space:nowrap}
+.findbtn{white-space:nowrap}
+@media (min-width:1101px) and (max-width:1599px){.asof{display:none}}
 .mast-r{display:flex;align-items:center;gap:16px;justify-self:end}
 .asof{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
 .findbtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:9px 14px 9px 12px;font-family:var(--body);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;cursor:pointer}
