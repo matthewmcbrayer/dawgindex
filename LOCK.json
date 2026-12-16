@@ -1,4 +1,7 @@
 {
+ "acquired": "2026-12-16T18:00:45Z",
+ "expires": "2026-12-16T19:00:45Z",
+ "holder": "site",
  "last": {
   "detail": "portal refresh",
   "finished": "2026-12-16T02:40:01Z",
@@ -6,7 +9,9 @@
   "result": "ok",
   "run": "site-20261216T023954Z-802f"
  },
- "state": "free",
+ "note": "source main",
+ "run": "site-20261216T180045Z-4b22",
+ "state": "held",
  "sunday": {
   "detail": "SUNDAY: deploy: commit and push the published site",
   "finished": "2026-12-15T23:23:26Z",
