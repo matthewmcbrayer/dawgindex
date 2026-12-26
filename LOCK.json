@@ -1,4 +1,7 @@
 {
+ "acquired": "2026-12-26T02:38:39Z",
+ "expires": "2026-12-26T02:58:39Z",
+ "holder": "site",
  "last": {
   "detail": "portal refresh",
   "finished": "2026-12-25T02:40:50Z",
@@ -6,7 +9,9 @@
   "result": "ok",
   "run": "site-20261225T024043Z-26ae"
  },
- "state": "free",
+ "note": "portal refresh",
+ "run": "site-20261226T023839Z-202b",
+ "state": "held",
  "sunday": {
   "detail": "SUNDAY: build + test + local publish: weekly2.sh",
   "finished": "2026-12-20T16:31:18Z",
