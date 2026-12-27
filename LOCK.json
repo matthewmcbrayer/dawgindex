@@ -1,21 +1,19 @@
 {
- "acquired": "2026-12-27T16:29:48Z",
- "expires": "2026-12-27T17:49:48Z",
- "holder": "sunday",
  "last": {
-  "detail": "portal refresh",
-  "finished": "2026-12-27T02:38:47Z",
-  "holder": "site",
-  "result": "ok",
-  "run": "site-20261227T023840Z-53b1"
+  "detail": "SUNDAY: build + test + local publish: weekly2.sh",
+  "finished": "2026-12-27T16:33:51Z",
+  "holder": "sunday",
+  "result": "failed",
+  "run": "sunday-20261227T162947Z-e9e8"
  },
- "note": "source main",
- "run": "sunday-20261227T162947Z-e9e8",
- "state": "held",
+ "state": "free",
  "sunday": {
-  "result": "running",
+  "detail": "SUNDAY: build + test + local publish: weekly2.sh",
+  "finished": "2026-12-27T16:33:51Z",
+  "result": "failed",
   "run": "sunday-20261227T162947Z-e9e8",
-  "started": "2026-12-27T16:29:48Z"
+  "started": "2026-12-27T16:29:48Z",
+  "week": ""
  },
  "version": 1
 }
