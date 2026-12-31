@@ -1,21 +1,19 @@
 {
- "acquired": "2026-12-31T22:45:29Z",
- "expires": "2027-01-01T00:05:29Z",
- "holder": "sunday",
  "last": {
-  "detail": "portal refresh",
-  "finished": "2026-12-31T22:39:56Z",
-  "holder": "site",
+  "detail": "SUNDAY: deploy: commit and push the published site",
+  "finished": "2026-12-31T22:54:43Z",
+  "holder": "sunday",
   "result": "ok",
-  "run": "site-20261231T223951Z-b947"
+  "run": "sunday-20261231T224529Z-d79b"
  },
- "note": "source main",
- "run": "sunday-20261231T224529Z-d79b",
- "state": "held",
+ "state": "free",
  "sunday": {
-  "result": "running",
+  "detail": "SUNDAY: deploy: commit and push the published site",
+  "finished": "2026-12-31T22:54:43Z",
+  "result": "ok",
   "run": "sunday-20261231T224529Z-d79b",
-  "started": "2026-12-31T22:45:29Z"
+  "started": "2026-12-31T22:45:29Z",
+  "week": "Postseason"
  },
  "version": 1
 }
