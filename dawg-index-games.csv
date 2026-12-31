@@ -6699,3 +6699,40 @@ v3.0,2026,2026-12-05,Texas,Georgia,neutral,17,34,7.5,-8.2,-17,0,0,-8.8,AS EXPECT
 v3.0,2026,2026-12-05,UCLA,Indiana,neutral,21,31,14.0,-14.4,-10,0,0,4.4,AS EXPECTED,graded,pbp,64,61,-0.0435,-0.2145,8,ok,0,7,6,0,1,,0,1,Night · Ranked opponent
 v3.0,2026,2026-12-05,Georgia,Texas,neutral,34,17,-7.5,8.2,17,0,0,8.8,AS EXPECTED,graded,pbp,69,64,0.1148,0.1149,0,ok,0,17,7,2,2,7,2,1,Top-10 opponent
 v3.0,2026,2026-12-05,Indiana,UCLA,neutral,31,21,-14.0,14.4,10,0,0,-4.4,AS EXPECTED,graded,pbp,61,64,0.0435,0.2145,-8,ok,0,21,7,1,2,0,1,0,Night · Ranked opponent
+v3.0,2026,2026-12-18,Cincinnati,Alabama,neutral,27,37,14.0,-14.4,-10,0,0,4.4,AS EXPECTED,graded,pbp,59,73,0.055,-0.2145,13,ok,0,3,3,0,2,,1,0,Ranked opponent · Postseason
+v3.0,2026,2026-12-18,BYU,Indiana,home,31,21,-1.5,1.7,10,0,0,8.3,AS EXPECTED,graded,pbp,65,55,-0.056,0.023,-3,ok,0,7,3,3,3,-4,2,1,Night · Top-10 opponent · Postseason
+v3.0,2026,2026-12-18,Alabama,Cincinnati,neutral,37,27,-14.0,14.4,10,0,0,-4.4,AS EXPECTED,graded,pbp,73,59,-0.055,0.2145,-13,ok,0,20,6,0,0,-3,0,1,Postseason
+v3.0,2026,2026-12-18,Indiana,BYU,away,21,31,1.5,-1.7,-10,0,0,-8.3,AS EXPECTED,graded,pbp,55,65,0.056,-0.023,3,ok,0,7,3,0,1,,1,2,Road · Night · Full house · Top-10 opponent · Postseason
+v3.0,2026,2026-12-19,Iowa,Tennessee,away,25,24,3.5,-3.9,1,0,0,4.9,AS EXPECTED,graded,pbp,64,77,-0.1097,-0.0536,-3,ok,0,10,6,1,3,-8,2,2,Road · Full house · Top-10 opponent · Postseason
+v3.0,2026,2026-12-19,Miami,Texas Tech,home,35,33,-8.5,9.2,2,0,0,-7.2,AS EXPECTED,graded,pbp,76,67,-0.0708,0.1302,-11,ok,20,20,7,1,5,-9,2,0,Night · Top-10 opponent · Postseason
+v3.0,2026,2026-12-19,Texas,Boise State,home,44,18,-19.5,18.5,29,3,6,10.5,AS EXPECTED,graded,pbp,62,52,0.3912,0.2988,4,ok,0,31,8,0,0,15,1,1,Ranked opponent · Postseason · Group of 5 opponent
+v3.0,2026,2026-12-19,Tennessee,Iowa,home,24,25,-3.5,3.9,-1,0,0,-4.9,AS EXPECTED,graded,pbp,77,64,0.1097,0.0536,3,ok,0,10,7,1,3,,2,2,Ranked opponent · Postseason
+v3.0,2026,2026-12-19,Texas Tech,Miami,away,33,35,8.5,-9.2,-2,0,0,7.2,AS EXPECTED,graded,pbp,67,76,0.0708,-0.1302,11,ok,20,14,8,4,4,,0,2,Road · Night · Full house · Top-10 opponent · Postseason
+v3.0,2026,2026-12-22,Washington,Arizona State,neutral,41,23,-9.5,10.2,18,0,0,7.8,AS EXPECTED,graded,pbp,70,60,-0.0428,0.1456,-9,ok,0,27,7,1,2,4,2,0,Night · Postseason
+v3.0,2026,2026-12-22,Arizona State,Washington,neutral,23,41,9.5,-10.2,-18,0,0,-7.8,AS EXPECTED,graded,pbp,60,70,0.0428,-0.1456,9,ok,0,10,5,1,3,,0,2,Night · Ranked opponent · Postseason
+v3.0,2026,2026-12-23,Stanford,Oregon State,neutral,50,35,1.5,-1.7,15,0,0,16.7,DAWG,graded,pbp,71,65,-0.0621,-0.023,-2,ok,0,26,7,2,3,5,3,2,Night · Postseason · Group of 5 opponent
+v3.0,2026,2026-12-26,Minnesota,UCF,neutral,3,24,3.5,-3.9,-21,0,0,-17.1,SOFT,graded,pbp,56,71,-0.4234,-0.0536,-17,ok,0,3,8,0,2,,0,2,Night · Postseason
+v3.0,2026,2026-12-26,North Carolina,Illinois,neutral,14,35,-9.5,10.2,-28,7,0,-38.2,CERTIFIED SOFT,graded,pbp,37,80,-0.2998,0.1456,-19,ok,0,0,2,0,2,,0,2,Postseason
+v3.0,2026,2026-12-26,UCF,Minnesota,neutral,24,3,-3.5,3.9,21,0,0,17.1,DAWG,graded,pbp,71,56,0.4234,0.0536,17,ok,0,17,10,0,1,7,2,0,Night · Postseason
+v3.0,2026,2026-12-26,Pittsburgh,James Madison,neutral,17,31,11.5,-12.2,-14,0,0,-1.8,AS EXPECTED,graded,pbp,69,62,-0.1359,-0.1762,2,ok,0,14,6,1,2,,3,1,Postseason · Group of 5 opponent
+v3.0,2026,2026-12-26,Virginia,Northwestern,neutral,14,20,-1.5,1.7,-6,0,0,-7.7,AS EXPECTED,graded,pbp,77,53,0.0449,0.023,1,ok,0,14,4,1,2,,0,1,Postseason
+v3.0,2026,2026-12-26,Illinois,North Carolina,neutral,35,14,9.5,-10.2,28,0,7,38.2,CERTIFIED DAWG,graded,pbp,80,37,0.2998,-0.1456,19,ok,0,21,6,1,1,14,2,0,Postseason
+v3.0,2026,2026-12-26,Northwestern,Virginia,neutral,20,14,1.5,-1.7,6,0,0,7.7,AS EXPECTED,graded,pbp,53,77,-0.0449,-0.023,-1,ok,0,7,6,0,1,-4,1,0,Postseason
+v3.0,2026,2026-12-28,Arizona,Duke,neutral,24,14,-12.5,13.1,10,0,0,-3.1,AS EXPECTED,graded,pbp,64,63,0.0127,0.1915,-8,ok,0,10,6,1,1,0,0,2,Postseason
+v3.0,2026,2026-12-28,Duke,Arizona,neutral,14,24,12.5,-13.1,-10,0,0,3.1,AS EXPECTED,graded,pbp,63,64,-0.0127,-0.1915,8,ok,0,7,5,0,0,,2,0,Ranked opponent · Postseason
+v3.0,2026,2026-12-28,Virginia Tech,Army,neutral,18,34,3.5,-3.9,-16,0,0,-12.1,AS EXPECTED,graded,pbp,44,67,-0.1836,-0.0536,-5,ok,0,0,1,1,2,,0,1,Postseason · Group of 5 opponent
+v3.0,2026,2026-12-29,Oklahoma State,Clemson,neutral,44,21,5.5,-6.0,24,7,8,30.0,CERTIFIED DAWG,graded,pbp,64,56,0.4513,-0.0843,24,ok,0,27,9,1,1,10,3,0,Postseason
+v3.0,2026,2026-12-29,Clemson,Oklahoma State,neutral,21,44,-5.5,6.0,-24,8,7,-30.0,CERTIFIED SOFT,graded,pbp,56,64,-0.4513,0.0843,-24,ok,0,3,4,0,1,,0,3,Postseason
+v3.0,2026,2026-12-29,Houston,Oregon,neutral,16,38,6.5,-7.1,-22,0,0,-14.9,SOFT,graded,pbp,72,76,-0.2926,-0.0996,-10,ok,0,7,5,1,2,,0,3,Night · Ranked opponent · Postseason
+v3.0,2026,2026-12-29,Oregon,Houston,neutral,38,16,-6.5,7.1,22,0,0,14.9,DAWG,graded,pbp,76,72,0.2926,0.0996,10,ok,0,14,5,2,4,11,3,0,Night · Ranked opponent · Postseason
+v3.0,2026,2026-12-29,South Carolina,East Carolina,neutral,35,27,-15.5,15.6,8,0,0,-7.6,AS EXPECTED,graded,pbp,80,73,0.3262,0.2375,5,ok,0,14,7,1,3,,1,2,Postseason · Group of 5 opponent
+v3.0,2026,2026-12-30,Auburn,Louisville,neutral,61,17,-14.0,14.4,28,16,0,13.6,DAWG,graded,espn,,,,,,pbp_conflict,0,48,9,3,4,14,3,0,Postseason
+v3.0,2026,2026-12-30,Penn State,Kentucky,neutral,27,20,2.5,-2.8,7,0,0,9.8,AS EXPECTED,graded,pbp,59,69,0.2346,-0.0383,13,ok,0,20,10,1,4,,3,3,Ranked opponent · Postseason
+v3.0,2026,2026-12-30,Miami,Utah,neutral,18,35,-1.5,1.7,-17,0,0,-18.7,SOFT,graded,pbp,65,62,-0.2925,0.023,-15,ok,0,3,4,0,2,,1,1,Top-10 opponent · Postseason
+v3.0,2026,2026-12-30,Utah,Miami,neutral,35,18,1.5,-1.7,17,0,0,18.7,DAWG,graded,pbp,62,65,0.2925,-0.023,15,ok,0,21,5,1,3,6,1,1,Top-10 opponent · Postseason
+v3.0,2026,2026-12-30,Kentucky,Penn State,neutral,20,27,-2.5,2.8,-7,0,0,-9.8,AS EXPECTED,graded,pbp,69,59,-0.2346,0.0383,-13,ok,0,10,7,1,5,,3,3,Postseason
+v3.0,2026,2026-12-30,Louisville,Auburn,neutral,17,61,14.0,-14.4,-28,0,16,-13.6,SOFT,graded,espn,,,,,,pbp_conflict,0,3,3,2,5,,0,3,Ranked opponent · Postseason
+v3.0,2026,2026-12-31,Nebraska,Florida,neutral,22,18,1.5,-1.7,4,0,0,5.7,AS EXPECTED,graded,pbp,67,61,0.0151,-0.023,2,ok,0,17,4,0,2,,2,0,Ranked opponent · Postseason
+v3.0,2026,2026-12-31,SMU,UCLA,neutral,0,30,10.5,-11.2,-27,0,3,-15.8,SOFT,graded,pbp,43,52,-0.6207,-0.1609,-16,ok,0,0,3,0,1,,0,3,Ranked opponent · Postseason
+v3.0,2026,2026-12-31,UCLA,SMU,neutral,30,0,-10.5,11.2,27,3,0,15.8,DAWG,graded,pbp,52,43,0.6207,0.1609,16,ok,0,20,7,0,0,17,3,0,Postseason
+v3.0,2026,2026-12-31,Florida,Nebraska,neutral,18,22,-1.5,1.7,-4,0,0,-5.7,AS EXPECTED,graded,pbp,61,67,-0.0151,0.023,-2,ok,0,3,5,1,5,-14,0,2,Postseason
