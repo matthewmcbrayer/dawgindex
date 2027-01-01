@@ -1,4 +1,7 @@
 {
+ "acquired": "2027-01-01T17:52:01Z",
+ "expires": "2027-01-01T19:12:01Z",
+ "holder": "sunday",
  "last": {
   "detail": "portal refresh",
   "finished": "2027-01-01T13:39:31Z",
@@ -6,14 +9,13 @@
   "result": "ok",
   "run": "site-20270101T133924Z-48fa"
  },
- "state": "free",
+ "note": "midweek data run, source main",
+ "run": "sunday-20270101T175200Z-57b5",
+ "state": "held",
  "sunday": {
-  "detail": "SUNDAY: deploy: commit and push the published site",
-  "finished": "2026-12-31T22:54:43Z",
-  "result": "ok",
-  "run": "sunday-20261231T224529Z-d79b",
-  "started": "2026-12-31T22:45:29Z",
-  "week": "Postseason"
+  "result": "running",
+  "run": "sunday-20270101T175200Z-57b5",
+  "started": "2027-01-01T17:52:01Z"
  },
  "version": 1
 }
